@@ -91,14 +91,27 @@ class Repas(Base):
             return True
         return False
     
-    def Delete(self, id):
+    def modif_photo(self, name, photo):
         session = self.Session()
-        result = session.query(Repas).filter(Repas.id == id).first()
+        result = session.query(Repas).filter(Repas.name == name).first()
+        if result != None:
+            result.photo = photo
+            
+            session.commit()
+            return True
+        return False
+    
+    def Delete(self, name):
+        session = self.Session()
+        result = session.query(Repas).filter(Repas.name == name).first()
         if result is not None:
             session.delete(result)
             session.commit()
             return True
         return False
+    
+    
+    
     
 
 
@@ -113,6 +126,7 @@ class Repas(Base):
                 session.refresh(self)
             except(sqlalchemy.exc.IntegrityError):
                 print("Erreur Un tuple avec le meme id existe deja")
+                
                 
                 
 class Composant(Base):
@@ -149,7 +163,8 @@ class Composant(Base):
             return False
         return True
     
-    
+
+r = Repas().Delete('Macabo rape')
         
 class ComposantRepas(Base):
     def __init__(self, id_repas=0, id_composant=0):

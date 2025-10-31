@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Boldonse:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <title>Connexion</title>
+</head>
+<body>
+    <div class="container">
+        <form action="{{ url_for('connexion')}}" method="post" class="form-connexion">
+            <div class="form-img">
+                <img src="{{ url_for('static', filename='img/ndole.jpg') }}" alt="Logo">
+            </div>
+
+            <div class="form-container">
+
+                <p class="title">Connexion</p>
+
+                {% with messages = get_flashed_messages(with_categories=True) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                        {% if category == 'error' %}
+                            <div class="flash {{ category }}">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                <p>{{ message }}</p>
+                                <i class="fa-solid fa-xmark" id="close"></i>
+                            </div>
+                        {% elif category == 'success' %}
+                            <div class="flash {{ category }}">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <p>{{ message }}</p>
+                                <i class="fa-solid fa-xmark" id="close"></i>
+                            </div>
+                        {% else %}
+                            <div class="flash {{ category }}">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <p>{{ message }}</p>
+                                <i class="fa-solid fa-xmark" id="close"></i>
+                            </div>
+                        {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+
+                <label for="username">
+                    <p>Nom d'utlisateur</p>
+                    <input type="text" id="username" name="username" required class="input-connexion">
+                    <i class="fa-solid fa-user icon"></i>
+                </label>
+
+                <label for="password">
+                    <p>Mot de passe</p>
+                    <input type="password" id="password" name="password" required class="input-connexion">
+                    <i class="fa-solid fa-lock icon"></i>
+                </label>
+
+                <div class="form-forgot">
+                    <a href="#">Mot de passe oublié?</a>
+                </div>
+
+                <div class="form-btn">
+                    <input type="submit" value="Connexion" class="submit-connexion">
+                </div>
+
+                <div class="google">Se connecter avec google</div>
+
+                <div class="inscrire">
+                    <p>Pas de compte ? <a href="{{url_for('inscription')}}" class="couleur">S'inscrire</a></p>
+                </div>                
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sélectionner tous les boutons de fermeture
+            const closeButtons = document.querySelectorAll('#close');
+    
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Supprimer le message flash parent
+                    const flashMessage = button.closest('.flash');
+                    if (flashMessage) {
+                        flashMessage.style.display = 'none'; // Masquer le message
+                    }
+                });
+            });
+        });
+    </script>
+
+    
+</body>
+</html>

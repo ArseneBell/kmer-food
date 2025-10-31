@@ -16,11 +16,16 @@
     <body>
         <div class='header'>
             <div id="backButton" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></div>
-            <span class="nom-resto">La Cuisine de <span class="leticia">LETICIA <i class="fas fa-utensils"></i> </span></span>
+            <span class="nom-resto">KMER <span class="leticia">FOOD <i class="fas fa-utensils"></i> </span></span>
             <div class='navbar'>
-                <a href="{{url_for('index')}}"><div class="nav-elt">Home</div></a>
-                <a href="{{url_for('menu', type='all')}}"><div class="nav-elt" style="border-bottom: 2px solid orange; color: orange;">Menu</div></a>
-                <a href="#footer"><div class="nav-elt">A propos</div></a>
+                <a href="{{url_for('index')}}"><div class="nav-elt">Acceuil</div></a>
+                <a href="{{url_for('menu', type='all')}}"><div class="nav-elt" style="border-bottom: 2px solid red; color: red;">Menu</div></a>
+                <a href="{{url_for('information')}}"><div class="nav-elt">A propos</div></a>
+                <a href="{{url_for('reservation')}}"><div class="nav-elt">Reservation</div></a>
+                <a href="#footer"><div class="nav-elt">Contact</div></a>
+                {% if if_admin(session['id']) %}
+                <a href="{{url_for('dashboard')}}"><div class="nav-elt">Dashboard</div></a>
+                {% endif %}
             </div>
             <a href="{{ url_for('commande')}}" class="panier-comamnde" >
                 {% if 'nb' in session and session['nb'] > 0 %}
@@ -30,7 +35,7 @@
                 {% endif %}
                 <i class="fa-solid fa-cart-shopping"></i>
             </a>
-            <a href="#"><div class="btn-login">S'enregistrer</div></a>
+            <a href="{{url_for('connexion')}}"><div class="btn-login">S'enregistrer</div></a>
 
             <div class="check">
                 <input id="checkbox2" type="checkbox">
@@ -49,7 +54,7 @@
             <ul>
                 {% for tpe in all_types %}
                     {% if tpe == type %}
-                        <li style="background-color: orange;"><a href="{{url_for('menu', type=tpe)}}">{{ tpe }}</a></li>
+                        <li style="background-color: red;"><a href="{{url_for('menu', type=tpe)}}">{{ tpe }}</a></li>
                     {% else %}
                         <li><a href="{{url_for('menu', type=tpe)}}">{{ tpe }}</a></li>
                     {% endif %}
@@ -63,14 +68,15 @@
             
 
             <div class="menu">
-                <a href="{{url_for('index')}}"><div class="nav-elt">Home</div></a>
+                <a href="{{url_for('index')}}"><div class="nav-elt">Acceuil</div></a>
                 <a href="{{url_for('menu', type='all')}}"><div class="nav-elt" style="border-bottom: 2px solid white;">Menu</div></a>
                 <a href="#footer"><div class="nav-elt">A propos</div></a>
-                <a href="#"><div class="btn-login2">S'enregistrer</div></a>
+                <a href="{{url_for('reservation')}}"><div class="nav-elt">Reservation</div></a>
+                <a href="{{url_for('connexion')}}"><div class="btn-login2">S'enregistrer</div></a>
             </div>
 
             {% if type %}
-                <h1 class="titre-menu">Menu des {{type}}</h1>
+                <h1 class="titre-menu">Menu des <span style="color: red;">{{type}}</span></h1>
             {% else %}
                 <h1 class="titre-menu">Menu des Fast Foods</h1>
             {% endif %}
@@ -129,36 +135,65 @@
         <div class="espace"></div>
         <div class="espace"></div>
 
-        <div class='footer hidden my' id="footer">
-            <div class="info">
-                <div>
-                    <h2>Nos Services</h2>
-                    <ul>
-                        <li>Livraison a domicile</li>
-                        <li>Service traiteur</li>
-                        <li>Location de couvert</li>
-                        <li>Cube bouillon 100% naurel Leticube</li>
-                        <li>Gateaux d'anniversaire</li>
-                    </ul>
+        <div class='footer hidden' id="footer">
+            <div class="top">
+                <div class="top-text">Nous esperons que l'experience sur notre site vous a plu.... N'hesitez pas a nous faire par de vos preoccupations</div>
+                <div class="comment">
+                    <input type="text" placeholder="Laisser un commentaire...">
+                    <button><i class="fa-solid fa-arrow-right"></i></button>
                 </div>
-                <div>
-                    <h2>Localisation</h2>
-                    <ul>
-                        <li>Yaounde-Cameroun</li>
-                        <li>Prison Konengui</li>
-                        <li>Face ancienne brigade</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h2>Contact</h2>
-                    <ul>
-                        <li><i class="fa fa-phone"></i> 691 005 801 - 692892 242 - 651 195 677</li>
-                        <li><i class="fas fa-envelope"></i> lacuisinedeleticia@gmail.com</li>
-                        <li><i class="fab fa-facebook"> <a href="https://www.facebook.com/share/194XwutfqS" style="color: white;"> La cuisine de LETICIA</a></i></li>
-
             </div>
-            <div class="commentaire"></div>
+            <div class="middle">
+                <div class="leftside">
+                    <div>
+                        <p class="brand-name">KMER <span style="color: red;">FOOD</span></p>
+                        <p>Mangez facon 237</p>
+                    </div>
+
+                    <div class="fonts">
+                        <div class="font-whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="font-facebook"><i class="fab fa-facebook"></i></div>
+                        <div class="font-instagram"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="font-twitter"><i class="fa-brands fa-twitter"></i></div>
+                    </div>                  
+
+                </div>
+                <div class="info">
+                    <div>
+                        <h2>Nos Services</h2>
+                        <ul>
+                            <li>Livraison a domicile</li>
+                            <li>Service traiteur</li>
+                            <li>Location de couvert</li>
+                            <li>Cube bouillon 100% naurel</li>
+                            <li>Gateaux d'anniversaire</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Localisation</h2>
+                        <ul>
+                            <li>Douala-Cameroun</li>
+                            <li>Ndogbon</li>
+                            <li>Beedi</li>
+                            <li>Palmier</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2>Contact</h2>
+                        <ul>
+                            <li><i class="fa fa-phone"></i> 671 692 416 - 640 297 722</li>
+                            <li><i class="fas fa-envelope"></i> kmerfood@gmail.com</li>
+                            <li><i class="fab fa-facebook"> <a href="https://www.facebook.com/share/194XwutfqS" style="color: white;"> KMER FOOD</a></i></li>
+
+                </div>
+
+                <div class="localisation-img">
+                    <img src="{{ url_for('static', filename='img/localisation.png') }}" alt="Localisation">
+                </div>
+            </div>
+            
+            
         </div>
 
         <script>
@@ -228,7 +263,7 @@
                     .then(data => {
                         console.log('Réponse du serveur :', data);
                         panier_commande.textContent = data['nb'];
-                        panier_commande.style.background = 'orange';
+                        panier_commande.style.background = 'red';
                         panier_commande.style.color = 'white';
                         panier.style.color = 'green'; // Change la couleur de l'icône // Change la couleur de l'icône
                         alert('Repas ajouté au panier !');

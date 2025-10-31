@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Reservation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/card.css') }}"> 
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    </head>
+    <body>
+        <div class='header'>
+
+            <!-- Loader -->
+
+            <div id="loader">
+                <div class="dot-spinner">
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                </div>
+                <div class="text-spinner">Veillez patienter</div>
+            </div>
+            
+
+
+
+            <div id="backButton" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></div>
+            <span class="nom-resto">KMER <span class="leticia">FOOD <i class="fas fa-utensils"></i> </span></span>
+            <div class='navbar'>
+                <a href="{{url_for('index')}}"><div class="nav-elt">Acceuil</div></a>
+                <a href="{{url_for('menu', type='all')}}"><div class="nav-elt"s>Menu</div></a>
+                <a href="{{url_for('information')}}"><div class="nav-elt">A propos</div></a>
+                <a href="{{url_for('reservation')}}"><div class="nav-elt" style="border-bottom: 2px solid red; color: red">Reservation</div></a>
+                <a href="#footer"><div class="nav-elt">Contact</div></a>
+                {% if if_admin == True%}
+                <a href="{{url_for('dashboard')}}"><div class="nav-elt">Dashboard</div></a>
+                {% endif %}
+            </div>
+            <a href="#" class="panier-comamnde">
+                {% if 'nb' in session and session['nb'] > 0 %}
+                    <div id="panier-comamnde">{{session['nb']}}</div>
+                {% else %}
+                    <div id="panier-comamnde" style="background: transparent; border: none;"></div>
+                {% endif %}
+
+                <i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="{{url_for('connexion')}}"><div class="btn-login">S'enregistrer</div></a>
+
+            <div class="check">
+                <input id="checkbox2" type="checkbox">
+                <label class="toggle toggle2" for="checkbox2">
+                <div id="bar4" class="bars"></div>
+                <div id="bar5" class="bars"></div>
+                <div id="bar6" class="bars"></div>
+            </div>
+        </div>
+
+        <div class='container-'>
+            <div class="cards-reservation">
+                <h1>Reservation</h1>
+                <p style="margin-top: -10px; margin-bottom: 10px;"><span style="color: red; font-weight: bolder;">NB :</span> Suiver les etapes indiquees pour faire votre reservation</p>
+                <div class="etape1 reveal">
+                        <div class="e">
+                            <p>Nombre de table</p>
+                            <select name="prix" id="prix-all" class="e1-select">
+                                    <option value="1 table 5000 FCFA" class="commande-prix">1 table 5000 FCFA</option>
+                                    <option value="2 table 9000 FCFA" class="commande-prix">2 table 9000 FCFA</option>
+                                    <option value="3 table 13500 FCFA" class="commande-prix">3 table 13500 FCFA</option>
+                                    <option value="4 table 18000 FCFA" class="commande-prix">4 table 18000 FCFA</option>
+                                    <option value="Toute la salle 22000 FCFA" class="commande-prix">Toute la salle 22000 FCFA</option>
+                            </select>
+                        </div>
+
+                        <div class="e2">
+                            <p>Indiquer la date</p>
+                            <div id="calendar"><img src="{{ url_for('static', filename='img/img-calendrier.jpg') }}" alt=""></div>
+                            <input type="hidden" name="date_reservation" id="date_reservation">
+                        </div>
+
+
+                        <div class="e">
+                            <p>Heure de la reservation (8 - 22h)</p>
+                            <input type="number" id="heure" name="heure" min="8" max="22" placeholder="Heure" class="heure-reservation">
+                        </div>
+
+                        <div class="e">
+                            <textarea name="preoccupation" id="preoccupation" placeholder="Avez vous des preoccupation ?"></textarea>
+                        </div>                   
+                </div>              
+
+                    
+            </div>
+            
+
+            <div class="center-">
+                <button id="btn-commande" class="btn-r">Reserver</button>
+            </div>
+               
+        </div>
+
+        <div class='footer hidden' id="footer">
+            <div class="top">
+                <div class="top-text">Nous esperons que l'experience sur notre site vous a plu.... N'hesitez pas a nous faire par de vos preoccupations</div>
+                <div class="comment">
+                    <input type="text" placeholder="Laisser un commentaire...">
+                    <button><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="middle">
+                <div class="leftside">
+                    <div>
+                        <p class="brand-name">KMER <span style="color: red;">FOOD</span></p>
+                        <p>Mangez facon 237</p>
+                    </div>
+
+                    <div class="fonts">
+                        <div class="font-whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="font-facebook"><i class="fab fa-facebook"></i></div>
+                        <div class="font-instagram"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="font-twitter"><i class="fa-brands fa-twitter"></i></div>
+                    </div>                  
+
+                </div>
+                <div class="info">
+                    <div>
+                        <h2>Nos Services</h2>
+                        <ul>
+                            <li>Livraison a domicile</li>
+                            <li>Service traiteur</li>
+                            <li>Location de couvert</li>
+                            <li>Cube bouillon 100% naurel</li>
+                            <li>Gateaux d'anniversaire</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Localisation</h2>
+                        <ul>
+                            <li>Douala-Cameroun</li>
+                            <li>Ndogbon</li>
+                            <li>Beedi</li>
+                            <li>Palmier</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2>Contact</h2>
+                        <ul>
+                            <li><i class="fa fa-phone"></i> 671 692 416 - 640 297 722</li>
+                            <li><i class="fas fa-envelope"></i> kmerfood@gmail.com</li>
+                            <li><i class="fab fa-facebook"> <a href="https://www.facebook.com/share/194XwutfqS" style="color: white;"> KMER FOOD</a></i></li>
+
+                </div>
+
+                <div class="localisation-img">
+                    <img src="{{ url_for('static', filename='img/localisation.png') }}" alt="Localisation">
+                </div>
+            </div>
+            
+            
+        </div>
+
+        <script>
+
+            document.addEventListener('DOMContentLoaded', function() {
+                flatpickr("#calendar", {
+                    inline: true,
+                    dateFormat: "Y-m-d",
+                    onChange: function(selectedDates, dateStr) {
+                        document.getElementById('date_reservation').value = dateStr;
+                    }
+                });
+            });
+            document.addEventListener('DOMContentLoaded', function() {
+                const elements = document.querySelectorAll('.hidden');
+            
+                function checkVisibility() {
+                    elements.forEach(element => {
+                        const rect = element.getBoundingClientRect();
+                        if (rect.top < window.innerHeight && rect.bottom > 0) {
+                            element.classList.add('visible');
+                        }
+                    });
+                }
+            
+                window.addEventListener('scroll', checkVisibility);
+                checkVisibility(); // Initial check in case elements are already in view
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const checkbox = document.getElementById('checkbox2');
+                const menu = document.querySelector('.menu');
+            
+                checkbox.addEventListener('change', function() {
+                    if (checkbox.checked) {
+                        menu.style.display = 'flex';
+                        setTimeout(() => {
+                            menu.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        menu.style.transform = 'translateY(-100%)';
+                        setTimeout(() => {
+                            menu.style.display = 'none';
+                        }, 500);
+                    }
+                });
+            });
+            function goBack() {
+                window.history.back(); // Revient à la page précédente
+            }
+
+            
+            
+                    // ...existing code...
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnCommande = document.getElementById('btn-commande');
+            const loader = document.getElementById('loader');
+
+            btnCommande.addEventListener('click', async () => {
+                loader.style.display = 'flex';
+
+                // Récupérer les valeurs
+                const offer = document.getElementById('prix-all').value;
+                const date = document.getElementById('date_reservation').value;
+                const question = document.getElementById('preoccupation').value;
+
+                // Préparer les données à envoyer
+                const data = {
+                    offer: offer,
+                    date: date,
+                    question: question
+                };
+
+                try {
+                    const response = await fetch('/submit-reservation', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                    });
+
+                    console.log(response)
+                    if (response.ok) {
+                        const result = await response.json();
+                        if('error' in result){
+                                alert("Erreur : Veillez vous inscrire avant de reserver");
+                        }else{
+                            alert('Commande envoyée avec succès !');
+                        }
+                    } else {
+                        alert('Erreur lors de l\'envoi de la réservation');
+                    }
+                } catch (error) {
+                    alert('Erreur réseau : ' + error);
+                } finally {
+                    loader.style.display = 'none';
+                }
+            });
+        });
+
+
+        const reveals = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries) =>{
+                entries.forEach((entry) =>{
+                    if (entry.isIntersecting){
+                    entry.target.classList.add('active');
+                    }
+                });
+            }, {threshold: 0.2});
+
+            reveals.forEach((el) =>{
+                observer.observe((el));
+            })
+        // ...existing code...
+            
+            </script>
+        
+    </body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Dashboard</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/card.css') }}"> 
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <div class='header'>
+
+            <!-- Loader -->         
+
+
+
+            <div id="backButton" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></div>
+            <span class="nom-resto">KMER <span class="leticia">FOOD <i class="fas fa-utensils"></i> </span></span>
+            <div class='navbar'>
+                <a href="{{url_for('index')}}"><div class="nav-elt" >Acceuil</div></a>
+                <a href="{{url_for('menu', type='all')}}"><div class="nav-elt" >Menu</div></a>
+                <a href="{{url_for('information')}}"><div class="nav-elt">A propos</div></a>
+                <a href="{{url_for('reservation')}}"><div class="nav-elt">Reservation</div></a>
+                <a href="#footer"><div class="nav-elt">Contact</div></a>
+                <a href="{{url_for('dashboard')}}"><div class="nav-elt" style="border-bottom: 2px solid red; color: red">Dashboard</div></a>
+            </div>
+            <a href="#" class="panier-comamnde">
+                {% if 'nb' in session and session['nb'] > 0 %}
+                    <div id="panier-comamnde">{{session['nb']}}</div>
+                {% else %}
+                    <div id="panier-comamnde" style="background: transparent; border: none;"></div>
+                {% endif %}
+
+                <i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="{{url_for('connexion')}}"><div class="btn-login">S'enregistrer</div></a>
+
+            <div class="check">
+                <input id="checkbox2" type="checkbox">
+                <label class="toggle toggle2" for="checkbox2">
+                <div id="bar4" class="bars"></div>
+                <div id="bar5" class="bars"></div>
+                <div id="bar6" class="bars"></div>
+            </div>
+        </div>
+
+        
+        
+
+        <div class="dash-container">
+
+            <div class="chiffres">
+                <div class="visiteurs"><span style="color: red;">{{visiteurs}}</span>  Visiteurs</div>
+                <div class="connexion"><span style="color: orange">{{connexions}}</span>  Connexions</div>
+                <div class="inscription"><span style="color: pink;">{{inscriptions}}</span>  Inscrptions</div>
+            </div>
+
+            <div class="ligne-dash">
+                <div class="donut">
+                    <canvas id="donutChart" width="350" height="350"></canvas>
+                </div>
+
+                <div class="histogram">
+                    <canvas id="histogramChart" width="600" height="350"></canvas>
+                </div>
+            </div>           
+
+
+        </div>
+
+        
+
+        <script>
+
+const donutData = {{ donut_data|tojson }};
+const donutLabels = {{ donut_labels|tojson }};
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('donutChart').getContext('2d');
+    const donutChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: donutLabels,
+            datasets: [{
+                data: donutData, // Tes valeurs
+                backgroundColor: [
+                    'rgba(255, 0, 0, 0.6)',
+                    'rgba(0, 255, 0, 0.4)',
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 206, 86, 0.8)'
+                ],
+                borderWidth: 4,
+                borderColor: '#fff',
+                hoverOffset: 16
+            }]
+        },
+        options: {
+            responsive: true,
+            cutout: '70%', // Taille du trou central
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom',
+                    labels: {
+                        color: '#222',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    }
+                }
+            },
+            animation: {
+                animateRotate: true,
+                animateScale: true
+            }
+        }
+    });
+});
+
+
+const histoLabels = {{ histo_labels|tojson }};
+const histoData = {{ histo_data|tojson }};
+
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('histogramChart').getContext('2d');
+    const histogramChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: histoLabels,
+            datasets: [{
+                label: 'Visiteurs',
+                data: histoData, // Tes données dynamiques ici
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)',
+                    'rgba(255, 159, 64, 0.7)',
+                    'rgba(40, 167, 69, 0.7)'
+                ],
+                borderRadius: 12, // coins arrondis
+                borderSkipped: false, // pas de coins carrés
+                hoverBackgroundColor: 'rgba(255, 99, 132, 1)'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                title: {
+                    display: true,
+                    text: 'Nombre de visiteurs par jour',
+                    color: '#222',
+                    font: { size: 20, weight: 'bold' }
+                }
+            },
+            animation: {
+                duration: 1200,
+                easing: 'easeOutBounce'
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: '#222', font: { size: 16 } }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(0,0,0,0.05)' },
+                    ticks: { color: '#222', font: { size: 16 } }
+                }
+            }
+        }
+    });
+});
+</script>
+        
+    </body>
+</html>

@@ -3,8 +3,8 @@ class Config:
     MAIL_PORT = 465
     MAIL_USE_TLS = False
     MAIL_USE_SSL = True
-    MAIL_USERNAME = 'bellarsene77@gmail.com'  # Remplacez par votre adresse Gmail
-    MAIL_PASSWORD = 'nmio pihf rgae fvni' 
+    MAIL_USERNAME = 'kmerfood9@gmail.com'  # Remplacez par votre adresse Gmail
+    MAIL_PASSWORD = 'wpva taqb mpzw yvhz' 
     
     MAIL_DEBUG = True
     MAIL_SUPPRESS_SEND = False

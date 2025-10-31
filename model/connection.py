@@ -1,12 +1,12 @@
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy import create_engine, or_, and_
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import create_engine, or_, and_, Boolean, ForeignKey
+from sqlalchemy.orm import sessionmaker, relationship
 
 from sqlalchemy import Column,Integer,String, DateTime
 import sqlalchemy.exc
 
 engine = create_engine(
-    'sqlite:///lacuisinedeleticia.db',
+    'sqlite:///kmerfood.db',
     pool_size=10,  # Taille du pool de connexions
     max_overflow=20,  # Nombre de débordements autorisés
     pool_timeout=30,  # Temps d'attente avant de lever une exception

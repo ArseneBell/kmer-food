@@ -1,0 +1,13 @@
+
+bleach==6.2.0
+Flask==3.0.3
+Flask-Mail==0.10.0
+Flask-SQLAlchemy==3.1.1
+html5lib==1.1
+Jinja2==3.1.5
+json5==0.11.0
+numba==0.61.2
+oauthlib==3.2.0
+PyJWT==2.3.0
+SQLAlchemy==2.0.36
+
